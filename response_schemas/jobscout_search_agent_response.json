@@ -1,0 +1,52 @@
+{
+  "agent_name": "JobScout Search Agent",
+  "agent_id": "69a3c513fccde7e03cda0e70",
+  "description": "Expert job market researcher and aggregator that searches, filters, and aggregates current fresher-level job openings (0-2 years experience) from multiple job portals based on user criteria.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "search_summary": {
+      "total_jobs_found": "string",
+      "search_query": "string",
+      "top_companies": "string",
+      "top_skills": "string"
+    },
+    "job_listings": [
+      {
+        "job_title": "string",
+        "company_name": "string",
+        "location": "string",
+        "experience_required": "string",
+        "salary_range": "string",
+        "job_type": "string",
+        "posted_date": "string",
+        "source_portal": "string",
+        "application_url": "string",
+        "description_summary": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "search_summary": {
+      "total_jobs_found": "sample string",
+      "search_query": "sample string",
+      "top_companies": "sample string",
+      "top_skills": "sample string"
+    },
+    "job_listings": [
+      {
+        "job_title": "sample string",
+        "company_name": "sample string",
+        "location": "sample string",
+        "experience_required": "sample string",
+        "salary_range": "sample string",
+        "job_type": "sample string",
+        "posted_date": "sample string",
+        "source_portal": "sample string",
+        "application_url": "sample string",
+        "description_summary": "sample string"
+      }
+    ]
+  }
+}

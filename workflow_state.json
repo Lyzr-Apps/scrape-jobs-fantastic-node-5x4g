@@ -1,0 +1,36 @@
+{
+  "agents": [
+    {
+      "agent_id": "69a3c513fccde7e03cda0e70",
+      "name": "JobScout Search Agent",
+      "node_id": "job_search_agent",
+      "model": "perplexity/sonar-pro",
+      "provider": "perplexity",
+      "type": "text",
+      "tools": [],
+      "has_schedule": false
+    },
+    {
+      "agent_id": "69a3c52826c363d650771ae7",
+      "name": "JobScout Daily Digest Agent",
+      "node_id": "daily_digest_agent",
+      "model": "perplexity/sonar-pro",
+      "provider": "perplexity",
+      "type": "text",
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "has_schedule": true
+    }
+  ],
+  "schedules": [
+    {
+      "schedule_id": "69a3c52f25d4d77f732f7c4a",
+      "agent_id": "69a3c52826c363d650771ae7",
+      "agent_name": "JobScout Daily Digest Agent",
+      "cron_expression": "0 8 * * *",
+      "timezone": "Asia/Kolkata",
+      "message": "Search for the latest fresher job openings (0-2 years experience) across LinkedIn, Indeed, Naukri.com, and Glassdoor for the following preferences: Software Developer roles in Bangalore, Mumbai, Hyderabad, Delhi NCR with skills in Python, JavaScript, Java, React. Send the digest email to the configured recipient.",
+      "is_active": false,
+      "next_run_time": null
+    }
+  ]
+}

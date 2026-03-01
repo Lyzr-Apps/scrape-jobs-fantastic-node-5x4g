@@ -1,0 +1,73 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Query / Preferences",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "job_search_agent",
+      "type": "Agent",
+      "label": "Job Search Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a3c513fccde7e03cda0e70",
+      "config": {
+        "name": "JobScout Search Agent",
+        "model": "perplexity/sonar-pro",
+        "provider": "perplexity",
+        "temperature": 0.3,
+        "top_p": 0.9,
+        "tools": [],
+        "capabilities": ["text", "web_search"]
+      }
+    },
+    {
+      "id": "daily_digest_agent",
+      "type": "Agent",
+      "label": "Daily Digest Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a3c52826c363d650771ae7",
+      "config": {
+        "name": "JobScout Daily Digest Agent",
+        "model": "perplexity/sonar-pro",
+        "provider": "perplexity",
+        "temperature": 0.3,
+        "top_p": 0.9,
+        "tools": ["GMAIL_SEND_EMAIL"],
+        "capabilities": ["text", "web_search", "email"]
+      }
+    },
+    {
+      "id": "scheduler_node",
+      "type": "Scheduler",
+      "label": "Scheduled: Daily at 8:00 AM IST",
+      "nodeCategory": "conditional",
+      "schedule_id": "69a3c52f25d4d77f732f7c4a",
+      "config": {
+        "cron_expression": "0 8 * * *",
+        "timezone": "Asia/Kolkata",
+        "is_active": false
+      }
+    },
+    {
+      "id": "search_results_output",
+      "type": "Output",
+      "label": "Search Results",
+      "nodeCategory": "end"
+    },
+    {
+      "id": "email_digest_output",
+      "type": "Output",
+      "label": "Email Digest Status",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "job_search_agent" },
+    { "source": "input_node", "target": "daily_digest_agent" },
+    { "source": "scheduler_node", "target": "daily_digest_agent" },
+    { "source": "job_search_agent", "target": "search_results_output" },
+    { "source": "daily_digest_agent", "target": "email_digest_output" }
+  ]
+}

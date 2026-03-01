@@ -1,0 +1,38 @@
+{
+  "agent_name": "JobScout Daily Digest Agent",
+  "agent_id": "69a3c52826c363d650771ae7",
+  "description": "Daily job digest compiler that searches for the latest fresher job openings, compiles them into a well-formatted digest, and sends it via email to the configured recipient.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "digest_status": "string",
+    "jobs_compiled": "string",
+    "email_sent_to": "string",
+    "digest_summary": "string",
+    "top_opportunities": [
+      {
+        "job_title": "string",
+        "company_name": "string",
+        "location": "string",
+        "application_url": "string"
+      }
+    ],
+    "market_insights": "string"
+  },
+  "example_response": {
+    "digest_status": "sample string",
+    "jobs_compiled": "sample string",
+    "email_sent_to": "sample string",
+    "digest_summary": "sample string",
+    "top_opportunities": [
+      {
+        "job_title": "sample string",
+        "company_name": "sample string",
+        "location": "sample string",
+        "application_url": "sample string"
+      }
+    ],
+    "market_insights": "sample string"
+  }
+}
